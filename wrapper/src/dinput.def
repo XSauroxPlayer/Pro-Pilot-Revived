@@ -1,0 +1,9 @@
+LIBRARY dinput
+EXPORTS
+    DirectInputCreateA = fwd_DirectInputCreateA
+    DirectInputCreateW = fwd_DirectInputCreateW
+    DirectInputCreateEx = fwd_DirectInputCreateEx
+    DllCanUnloadNow = fwd_DllCanUnloadNow PRIVATE
+    DllGetClassObject = fwd_DllGetClassObject PRIVATE
+    DllRegisterServer = fwd_DllRegisterServer PRIVATE
+    DllUnregisterServer = fwd_DllUnregisterServer PRIVATE
