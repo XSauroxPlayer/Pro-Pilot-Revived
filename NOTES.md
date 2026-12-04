@@ -12,7 +12,14 @@ Findings behind the port. Addresses are virtual addresses in `Flight.exe` (image
   (force feedback), `Art\*.Vol`, `Data\*.Vol`, `Snd\*.Vol`, `Flights\`, `FlightPlans\`, `Help\Popups.hlp`.
 - `data1.cab` (InstallShield 5) holds only headers: `setup.ins` copies part of `Flight\` to the hard disk and leaves
   the rest on the CD.
-- Not on this disc (CD 2): the flight lessons, `Lessons\Lessons.Vol` and the videos `train\f01.avi`...
+- Not on this disc: the videos of Lezioni di volo, on CD 2. The Italian CD 2 was not found; the US CD 2
+  (archive.org item `pro-pilot-d-1`, `ProPilotD2.iso`, 253 585 408 bytes, MD5 `dc347da6294bd0a024c321e7161ecfc0`)
+  holds only `Train\F01.avi`...`F28.avi`, `f97.avi`...`f99.avi` (Cinepak, English speech; Windows 11 still has
+  `iccvid.dll`) and `pp_cap.avi` (not referenced by the exe). Copied to `Flight\train\`, the lesson dialog
+  (`GROUNDINSTRUCTION`, list 1799, 31 entries with Italian names and descriptions from the exe) plays them, F01 and
+  f99 checked.
+- `Lessons\Lessons.Vol` (scripts `ppMan%d.txt`, `Lesson.Flt`, `FUN_00474120` / `FUN_004747a0`) is on no disc,
+  Italian or US: it belongs to interactive in-flight lessons that never shipped. The video lessons do not need it.
   `Data\Altitude.Vol` is looked for at start and is on neither CD's install list; its absence changes nothing visible.
 
 ## Files and the CD check
@@ -73,7 +80,8 @@ game starts; it forwards DirectInput to `System32\dinput.dll`. In window mode th
 ## Testing
 
 `tools\run_test.ps1` (see its header): `-Test "8:OK 10:CMD=677 12:CLICK=86,457"` (seconds from the window's
-creation; clicks in 640x480 coordinates), `-Shots n` (game frames to `game\Flight\shots\`), `-Windows n`
+creation; clicks in 640x480 coordinates; actions in `wrapper\src\input.c`). A lesson video:
+`-Test "8:OK 14:CMD=104 17:LBSEL=1799,0 19:OK"`. `-Shots n` (game frames to `game\Flight\shots\`), `-Windows n`
 (PrintWindow captures to `scratch\windows\`), `-Level n`. `tools\run_raw.ps1` runs the game without the port.
 Verified on Windows 11 (RTX 5070 Ti, 3440x1440): start, pilot dialog, cockpit, external view, GPS map, ATC dialog,
-panel clicks (battery switch), full screen on and off, dialogs centred in both modes.
+panel clicks (battery switch), full screen on and off, dialogs centred in both modes, lesson videos (F01, f99).

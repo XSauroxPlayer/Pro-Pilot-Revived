@@ -6,13 +6,15 @@
      KEY=<vk>      WM_KEYDOWN + WM_KEYUP; <vk> is a number or a letter/digit; KEY=<vk>+<ms> holds it
      CLICK=<x>,<y> left click at x,y of the game's 640x480 picture
      MOVE=<x>,<y>  mouse move there
+     LBSEL=<id>,<n> selects item n of list box <id> in every dialog of the game (with LBN_SELCHANGE);
+                   a negative n counts from the end (-1 = last)
      CLOSE         WM_CLOSE to the main window */
 #include "port.h"
 #include <stdlib.h>
 
 static char g_script[2048];
 
-typedef struct { DWORD pid; UINT cmd; } DlgCmd;
+typedef struct { DWORD pid; UINT cmd; int ctrl, item; } DlgCmd;
 
 static BOOL CALLBACK to_dialogs(HWND h, LPARAM lp)
 {
@@ -20,7 +22,20 @@ static BOOL CALLBACK to_dialogs(HWND h, LPARAM lp)
     DWORD pid;
     char cls[16];
     GetWindowThreadProcessId(h, &pid);
-    if (pid == c->pid && IsWindowVisible(h) && GetClassNameA(h, cls, sizeof cls) && !lstrcmpA(cls, "#32770")) {
+    if (pid != c->pid || !IsWindowVisible(h) || !GetClassNameA(h, cls, sizeof cls) || lstrcmpA(cls, "#32770"))
+        return TRUE;
+    if (c->ctrl) {
+        HWND lb = GetDlgItem(h, c->ctrl);
+        if (!lb) return TRUE;
+        int count = (int)SendMessageA(lb, LB_GETCOUNT, 0, 0);
+        int item = c->item < 0 ? count + c->item : c->item;
+        char text[128] = "";
+        if (item >= 0 && item < count && SendMessageA(lb, LB_GETTEXTLEN, item, 0) < (LRESULT)sizeof text)
+            SendMessageA(lb, LB_GETTEXT, item, (LPARAM)text);
+        SendMessageA(lb, LB_SETCURSEL, item, 0);
+        PostMessageA(h, WM_COMMAND, MAKEWPARAM(c->ctrl, LBN_SELCHANGE), (LPARAM)lb);
+        log_line("test: item %d of %d in list %d on dialog %p: %s", item, count, c->ctrl, h, text);
+    } else {
         PostMessageA(h, WM_COMMAND, c->cmd, 0);
         log_line("test: %s on dialog %p", c->cmd == IDOK ? "OK" : "Cancel", h);
     }
@@ -41,6 +56,10 @@ static void run(const char *a)
     HWND w = present_window();
     if (!lstrcmpiA(a, "OK") || !lstrcmpiA(a, "CANCEL")) {
         DlgCmd c = { GetCurrentProcessId(), !lstrcmpiA(a, "OK") ? IDOK : IDCANCEL };
+        EnumWindows(to_dialogs, (LPARAM)&c);
+    } else if (!_strnicmp(a, "LBSEL=", 6)) {
+        const char *comma = strchr(a + 6, ',');
+        DlgCmd c = { GetCurrentProcessId(), 0, atoi(a + 6), comma ? atoi(comma + 1) : 0 };
         EnumWindows(to_dialogs, (LPARAM)&c);
     } else if (!_strnicmp(a, "CMD=", 4)) {
         PostMessageA(w, WM_COMMAND, atoi(a + 4), 0);

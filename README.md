@@ -28,9 +28,9 @@ also be resized with the mouse.
 The first time, the game asks for a pilot name. The game is in Italian; `Per partire.txt`, `ATC.txt` and
 `Liste di controllo.txt` in the `Pro Pilot` folder are the CD's guides.
 
-Not available: the **flight lessons** (Modalità > Lezioni di volo) are on the second CD, which is not part of this
-release; if you have it, copy its `train` folder into `Flight\` (untested). The **Help** menu uses WinHelp, which
-Windows 10 and 11 no longer have.
+The **flight lessons** (Modalità > Lezioni di volo) are 31 videos from the second CD, in `Flight\train\`. The Italian
+CD 2 could not be found, so they come from the US one: lesson list and descriptions are in Italian, the videos speak
+English. Not available: the **Help** menu uses WinHelp, which Windows 10 and 11 no longer have.
 
 ## What it fixes
 
@@ -62,9 +62,12 @@ The game's own settings (graphics detail, sound, controls) are changed from its 
 Needs Python 3 (with Pillow and `capstone` for the test tools only), 7-Zip and Visual Studio 2022 with C++. The game
 is not in this repository: `tools\build.py` takes the Italian CD 1 image (`.nrg` or `.iso`, its `Flight.exe` has MD5
 `f545b57c633484b71c81ff056c7da3c8`) or a folder with the CD's files, and copies `Flight\` and the guides with 7-Zip.
+The lesson videos come from CD 2 of any edition (`Train\`, e.g. the US disc, 253 MB); without it the game asks for
+CD 2 when the lessons are opened. Images left in the project folder are recognised by their content; otherwise give
+them with `-Src` / `-Cd2` (`--src` / `--cd2` for `build.py`).
 
 ```
-powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 -Src "path\to\Sierra Pro Pilot.nrg"
+powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 -Src "path\to\Sierra Pro Pilot.nrg" -Cd2 "path\to\CD2.iso"
 ```
 
 It runs `build.bat` (the DLL) and `tools\build.py` (the game folder), then writes `dist\Pro Pilot\` and

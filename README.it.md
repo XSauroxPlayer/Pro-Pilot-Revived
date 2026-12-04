@@ -28,9 +28,9 @@ successivo. La finestra si può anche ridimensionare con il mouse.
 La prima volta il gioco chiede il nome del pilota. `Per partire.txt`, `ATC.txt` e `Liste di controllo.txt` nella
 cartella `Pro Pilot` sono le guide del CD.
 
-Non disponibili: le **lezioni di volo** (Modalità > Lezioni di volo) stanno sul secondo CD, che non fa parte di questa
-release; chi lo ha può copiarne la cartella `train` in `Flight\` (non provato). Il menu **Guida** usa WinHelp, che
-Windows 10 e 11 non hanno più.
+Le **lezioni di volo** (Modalità > Lezioni di volo) sono 31 filmati del secondo CD, in `Flight\train\`. Il CD 2
+italiano non si è trovato, quindi vengono da quello americano: elenco e descrizioni delle lezioni sono in italiano, i
+filmati parlano inglese. Non disponibile: il menu **Guida** usa WinHelp, che Windows 10 e 11 non hanno più.
 
 ## Cosa corregge
 
@@ -63,10 +63,13 @@ Le impostazioni del gioco (dettaglio grafico, sonoro, comandi) si cambiano dal s
 Servono Python 3 (con Pillow e `capstone` solo per gli strumenti di test), 7-Zip e Visual Studio 2022 con il C++. Il
 gioco non è in questo repository: `tools\build.py` prende l'immagine del CD 1 italiano (`.nrg` o `.iso`, il suo
 `Flight.exe` ha MD5 `f545b57c633484b71c81ff056c7da3c8`) o una cartella con i file del CD, e copia `Flight\` e le
-guide con 7-Zip.
+guide con 7-Zip. I filmati delle lezioni vengono dal CD 2 di qualsiasi edizione (`Train\`, per esempio quello
+americano, 253 MB); senza, il gioco chiede il CD 2 quando si aprono le lezioni. Le immagini lasciate nella cartella
+del progetto sono riconosciute dal contenuto; altrimenti si indicano con `-Src` / `-Cd2` (`--src` / `--cd2` per
+`build.py`).
 
 ```
-powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 -Src "percorso\di\Sierra Pro Pilot.nrg"
+powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 -Src "percorso\di\Sierra Pro Pilot.nrg" -Cd2 "percorso\di\CD2.iso"
 ```
 
 Esegue `build.bat` (la DLL) e `tools\build.py` (la cartella del gioco), poi scrive `dist\Pro Pilot\` e

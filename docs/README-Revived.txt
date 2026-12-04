@@ -11,8 +11,9 @@ the choice is kept for the next start. The window can also be resized with the m
 The first time, the game asks for a pilot name. Per partire.txt, ATC.txt and Liste di controllo.txt
 are the CD's guides (in Italian).
 
-Not available: the flight lessons are on the second CD, not included (if you have it, copy its train
-folder into Flight\). The Help menu uses WinHelp, which Windows 10 and 11 no longer have.
+Flight lessons (Modalità > Lezioni di volo): the videos of the second CD are in Flight\train. They come
+from the US disc (the Italian one could not be found), so they speak English.
+Not available: the Help menu uses WinHelp, which Windows 10 and 11 no longer have.
 
 Settings: Flight\ProPilotRevived.ini (open it with Notepad)
   fullscreen=1         start in full screen
@@ -34,8 +35,9 @@ la scelta resta per l'avvio successivo. La finestra si può anche ridimensionare
 La prima volta il gioco chiede il nome del pilota. Per partire.txt, ATC.txt e Liste di controllo.txt
 sono le guide del CD.
 
-Non disponibili: le lezioni di volo stanno sul secondo CD, non incluso (chi lo ha può copiarne la cartella
-train in Flight\). Il menu Guida usa WinHelp, che Windows 10 e 11 non hanno più.
+Lezioni di volo (Modalità > Lezioni di volo): i filmati del secondo CD sono in Flight\train. Vengono dal
+disco americano (quello italiano non si è trovato), quindi parlano inglese.
+Non disponibile: il menu Guida usa WinHelp, che Windows 10 e 11 non hanno più.
 
 Impostazioni: Flight\ProPilotRevived.ini (aprilo con il Blocco note)
   fullscreen=1         avvio a schermo intero

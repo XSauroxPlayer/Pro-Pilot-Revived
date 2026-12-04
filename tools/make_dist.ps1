@@ -1,7 +1,8 @@
 # Builds the playable release: the game folder from the CD image plus our dinput.dll, settings and readme.
-# Usage: powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 [-Src "path\to\Sierra Pro Pilot.nrg"]
+# Usage: powershell -ExecutionPolicy Bypass -File tools/make_dist.ps1 [-Src "path\to\Sierra Pro Pilot.nrg"] [-Cd2 CD2.iso]
 # Writes dist\Pro Pilot\ and dist\ProPilot-Revived.zip. Needs Python 3, 7-Zip and Visual Studio 2022 (C++).
-param([string]$Src = "")
+# Left out, the CD images in the project folder are found by tools\build.py.
+param([string]$Src = "", [string]$Cd2 = "")
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -17,6 +18,7 @@ if ($LASTEXITCODE) { throw "build failed" }
 Remove-Item $dist -Recurse -Force -ErrorAction SilentlyContinue
 $srcArgs = @()
 if ($Src) { $srcArgs += "--src", $Src }
+if ($Cd2) { $srcArgs += "--cd2", $Cd2 }
 python (Join-Path $root "tools\build.py") @srcArgs --out $game
 if ($LASTEXITCODE) { throw "tools\build.py failed" }
 
